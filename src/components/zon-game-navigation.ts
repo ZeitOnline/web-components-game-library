@@ -15,7 +15,7 @@
  *   disabled-actions space-separated actions to disable, e.g. "hint"
  *   <action>-dialog  id of a <zon-game-dialog> to open, e.g. archive-dialog="archive"
  *                    (aria-expanded is kept in sync automatically)
- *   <action>-label   overrides an aria-label, e.g. more-label="Menü"
+ *   <action>-label   overrides an aria-label, e.g. more-label="Menü" (may change at any time)
  *
  * Built-in actions
  *   back     chevron    "Zurück zur Startseite"
@@ -168,7 +168,17 @@ function readScheme(): 'dark' | 'light' {
 
 export class ZonGameNavigation extends ZonElement {
   static sheet = sheet;
-  static observedAttributes = ['heading', 'heading-level', 'start-actions', 'end-actions', 'back-href', 'disabled-actions'];
+  static observedAttributes = [
+    'heading',
+    'heading-level',
+    'start-actions',
+    'end-actions',
+    'back-href',
+    'disabled-actions',
+    // Labels can change while the bar is on the page, e.g. "back" on a result screen.
+    'nav-label',
+    ...(Object.keys(BUILTINS) as NavAction[]).map((action) => `${action}-label`),
+  ];
 
   #handlers: NavHandlers = {};
   #customActions: NavCustomAction[] = [];
@@ -299,6 +309,10 @@ export class ZonGameNavigation extends ZonElement {
   }
 
   #render() {
+    // Drawing replaces the buttons. Remember which one had focus and give it back,
+    // so a label or state that changes under the user's hands does not drop it.
+    const active = this.root.activeElement as HTMLElement | null;
+    const focused = active?.dataset.action ?? (active?.dataset.custom !== undefined ? this.#customActions[Number(active.dataset.custom)]?.id : undefined);
     const level = Number(this.getAttribute('heading-level'));
     const tag = level >= 1 && level <= 6 ? `h${level}` : 'div';
     this.root.innerHTML = `
@@ -307,6 +321,7 @@ export class ZonGameNavigation extends ZonElement {
         <${tag} class="title" part="title"><slot name="title">${escapeHtml(this.getAttribute('heading') ?? '')}</slot></${tag}>
         ${this.#group('end')}
       </nav>`;
+    if (focused) this.focusAction(focused);
   }
 
   #syncTheme() {
