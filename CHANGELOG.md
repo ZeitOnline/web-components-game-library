@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/ZeitOnline/web-components-game-library/compare/v0.3.0...v0.3.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **navigation:** apply label attributes that change later ([#11](https://github.com/ZeitOnline/web-components-game-library/issues/11)) ([46b3d57](https://github.com/ZeitOnline/web-components-game-library/commit/46b3d5729829754add7b074d57e10c27e33c4d20))
+
 ## [0.3.0](https://github.com/ZeitOnline/web-components-game-library/compare/v0.2.0...v0.3.0) (2026-12-03)
 
 
