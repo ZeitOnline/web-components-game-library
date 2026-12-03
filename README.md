@@ -155,6 +155,7 @@ Put the skeleton **inside** the component tag. Once the element is defined, the 
 - **Angular:** `<app-root>` stays empty until the app has started, so put the skeletons inside `<app-root>` in `index.html` (not in a component template). Angular replaces them with the real components when it starts.
 - **SvelteKit:** server-render the skeleton markup inside the tags; the components are imported client-only.
 - `<zon-game-feedback-button>` keeps its 50px height without any markup; add `<div class="zon-skeleton zon-skeleton--feedback-button" aria-hidden="true"><span class="zon-skeleton__bone zon-skeleton__button"></span></div>` inside it for a visible yellow placeholder.
+- `<zon-game-navigation>` keeps the bar's height without any markup; for a visible placeholder put a `zon-skeleton--navigation` inside it (markup in the Skeletons guide of the docs site).
 - `data-category` picks the game colours like the components' `category` attribute. `--zon-skeleton-columns` mirrors `columns` on the list.
 - `zon-skeleton--faq` (one `<div class="zon-skeleton__question">` per question) is only needed when the FAQ is rendered by JavaScript.
 - Try it: `/games?delay=2000` on the docs site holds the components back for 2 s.

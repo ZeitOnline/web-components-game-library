@@ -24,6 +24,7 @@ export default {
   methods: [
     { name: 'setExpanded(action, bool)', description: 'aria-expanded for menus not wired via <action>-dialog.' },
     { name: 'setDisabled(action, bool)', description: 'Updates disabled-actions.' },
+    { name: 'focusAction(action)', description: 'Moves focus to that button (built-in action or custom id), e.g. back to “more” when its menu closes. Returns <code>false</code> when there is no such button or it is disabled.' },
   ],
   events: [
     { name: 'zon-nav', detail: "{ action, source: 'builtin' | 'custom' }", cancelable: true, description: 'Any button. preventDefault() skips the default action. Order: handler / onClick → zon-nav → default.' },
@@ -52,6 +53,7 @@ export default {
     actions: [
       { label: "setDisabled('hint', true)", run: (el) => el.setDisabled('hint', true) },
       { label: "setDisabled('hint', false)", run: (el) => el.setDisabled('hint', false) },
+      { label: "focusAction('more')", run: (el) => el.focusAction('more') },
     ],
   },
   cardZoom: 0.6,

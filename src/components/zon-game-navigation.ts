@@ -51,6 +51,11 @@
  * Methods
  *   setExpanded(action, bool)   aria-expanded for menus not managed via <action>-dialog
  *   setDisabled(action, bool)
+ *   focusAction(action)         moves focus to that button (built-in action or custom id),
+ *                               e.g. back to "more" when the menu it opened closes. The
+ *                               buttons live in the shadow root, so `document.querySelector`
+ *                               and ids from outside don't reach them. Returns false when
+ *                               there is no such button or it is disabled.
  *
  * Slots
  *   title   rich title content instead of `heading`
@@ -229,6 +234,20 @@ export class ZonGameNavigation extends ZonElement {
     if (disabled) list.add(action);
     else list.delete(action);
     this.setAttribute('disabled-actions', [...list].join(' '));
+  }
+
+  /**
+   * Moves focus to the button of a built-in action or of a custom button (by its id).
+   * Returns false when there is no such button or it is disabled.
+   */
+  focusAction(action: string, options?: FocusOptions): boolean {
+    const index = this.#customActions.findIndex((item) => item.id === action);
+    const button =
+      this.root.querySelector<HTMLElement>(`[data-action="${CSS.escape(action)}"]`) ??
+      (index >= 0 ? this.root.querySelector<HTMLElement>(`[data-custom="${index}"]`) : null);
+    if (!button || (button as HTMLButtonElement).disabled) return false;
+    button.focus(options);
+    return true;
   }
 
   #actions(side: Side): NavAction[] {
