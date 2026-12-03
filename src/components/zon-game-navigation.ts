@@ -104,10 +104,13 @@ const BUILTINS: Record<NavAction, { label: string; popup?: boolean }> = {
 
 const sheet = css`
 /* sudoku game-header + iconButton mixin */
-:host { display: block; width: 100%; box-sizing: border-box; }
+:host { display: block; width: 100%; box-sizing: border-box; container-type: inline-size; }
 .bar {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  /* The button groups never get less than their buttons need; with room to spare
+     they share it equally, which centres the title. On a narrow screen the title
+     gives way and is cut short, instead of the buttons running into it. */
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
   align-items: center;
   gap: var(--_space-xs);
   padding: var(--_space-s) 0;
@@ -115,10 +118,15 @@ const sheet = css`
 .group { display: flex; align-items: center; gap: var(--_space-s); min-width: 0; }
 .group.end { justify-content: flex-end; gap: var(--_space-xs); }
 @media (min-width: 768px) { .group.start { gap: var(--_space-xs); } }
+/* A narrow bar (a small phone) moves its buttons closer together, so a name like
+   "Wortgeflecht" still fits between four of them at 360px. */
+@container (max-width: 320px) {
+  .bar, .group.start, .group.end { gap: 4px; }
+}
 
 .title {
   margin: 0;
-  padding: 0 var(--_space-s);
+  padding: 0;
   font-size: var(--_fs-16);
   font-weight: 700;
   line-height: 1;
