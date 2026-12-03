@@ -15,7 +15,7 @@ export default {
     { name: 'disabled-actions', type: 'text', description: 'Space-separated actions to disable, e.g. “hint”.' },
     { name: 'back-href', type: 'text', description: 'Makes “back” a real link (works without JS).' },
     { name: '<action>-dialog', type: 'text', control: false, description: 'Id of a <code>&lt;zon-game-dialog&gt;</code> to open, e.g. <code>archive-dialog="archive"</code>. aria-expanded follows it.' },
-    { name: '<action>-label', type: 'text', control: false, description: 'Overrides an aria-label, e.g. <code>more-label="Menü"</code>.' },
+    { name: '<action>-label', type: 'text', control: false, description: 'Overrides an aria-label, e.g. <code>more-label="Menü"</code>. Can change while the bar is shown; a focused button keeps focus.' },
   ],
   properties: [
     { name: 'handlers', type: 'Record<action, (ctx) => unknown>', description: 'Plain callbacks per action. Return <code>false</code> to skip the default action.' },
