@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.0](https://github.com/ZeitOnline/web-components-game-library/compare/v0.2.0...v0.3.0) (2026-12-03)
+
+
+### Features
+
+* **navigation:** add focusAction and a skeleton for the bar ([a5847c3](https://github.com/ZeitOnline/web-components-game-library/commit/a5847c34a9aa1edb3e09e5a2df4663fac856aea3))
+* **navigation:** add focusAction and a skeleton for the bar ([f55a7ed](https://github.com/ZeitOnline/web-components-game-library/commit/f55a7edc3fdd8522b5ce53c19bc069ac2891b5c0))
+
 ## [0.2.0](https://github.com/ZeitOnline/web-components-game-library/compare/v0.1.1...v0.2.0) (2026-11-09)
 
 
