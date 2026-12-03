@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.2](https://github.com/ZeitOnline/web-components-game-library/compare/v0.3.1...v0.3.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **navigation:** keep the buttons out of the title on narrow screens ([#13](https://github.com/ZeitOnline/web-components-game-library/issues/13)) ([91a7656](https://github.com/ZeitOnline/web-components-game-library/commit/91a7656d4aa027528fb9a60999ba410c5ac5a1a8))
+
 ## [0.3.1](https://github.com/ZeitOnline/web-components-game-library/compare/v0.3.0...v0.3.1) (2026-12-03)
 
 
